@@ -1,0 +1,128 @@
+# RENCANA KERJA APLIKASI MINGLAU | Manajemen Integrasi Gerai Laundry
+
+## Visi & Misi
+Membangun aplikasi manajemen laundry modern yang menggabungkan fitur multi-toko, manajemen pegawai dengan QR code, sistem paket kustom (kg/satuan), workflow multi-tahapan, dan sistem gaji otomatis — dari skala kecil (1 toko) hingga menengah (banyak cabang).
+
+## Fase Development & Timeline
+
+### FASE 1: Setup Teknis & Fondasi (Bulan 1-2)
+- [ ] Daftar akun VPS (DigitalOcean/Vultr/AWS)
+- [ ] Jalankan script install Laravel 11+ baru
+- [ ] Konfigurasi domain (minglau.id/co) dan SSL (Let's Encrypt)
+- [ ] Install PostgreSQL 15+ dan setup database
+- [ ] Konfigurasi Nginx + PHP-FPM 8.3
+- [ ] Install paket wajib: Breeze, Sanctum, Telescope (dev mode)
+- [ ] Buat scaffolding auth dengan Laravel Breeze
+- [ ] Setup environment variables production
+- [ ] Test fitur di browser desktop (registrasi, login, CRUD basic)
+
+### FASE 2: Fitur Core Order & Pelanggan (Bulan 3-4)
+- [ ] Implementasi model Customer (CRUD lengkap dengan alamat, telepon)
+- [ ] Implementasi model Package (CRUD + paket kustom kg/satuan)
+- [ ] Basic Order CRUD: Create, Read status, Update status
+- [ ] Generate invoice sederhana via DomPDF
+- [ ] Desain screen mockup di Figma (web + mobile)
+- [ ] Bangun navigasi React Native + Expo project
+- [ ] Konfigurasi Laravel Sanctum API tokens
+- [ ] Implementasi endpoints: Auth, Customers, Orders, Packages
+- [ ] Test API communication (web app + React Native Expo)
+- [ ] Integrasi Midtrans sandbox (initiate payment, status check, webhook)
+
+### FASE 3: Pegawai, QR Code & Alur Kerja (Bulan 5)
+- [ ] Sistem role-based access (Admin/Staff/Customer)
+- [ ] Generate QR code unik per order (library QRCode PHP)
+- [ ] Pegawai scan QR code untuk mengambil order dan update status
+- [ ] Login pegawai via HP, session otomatis logout 30 menit tidak aktif
+- [ ] Alur kerja default: Order Masuk → Cuci → Didrying → Setrika → Selesai
+- [ ] Setiap tahapan: waktu mulai & selesai tercatat otomatis
+- [ ] Notifikasi auto: ke pemilik (via WebSocket), ke pelanggan (WhatsApp), ke pegawai
+- [ ] Sistem gaji & bonus pegawai: gaji pokok, komisi per transaksi, bonus kinerja mingguan/bulanan, potongan keterlambatan
+
+### FASE 4: Multi-Toko & Laporan (Bulan 5-6)
+- [ ] Sistem cabang (multi-toko): kode unik cabang, database terpisih tapi ter-koneksi
+- [ ] Stok & inventori per cabang: tracking bahan baku, alert stok habis, transfer antar cabang
+- [ ] Laporan & analitiika: laba per periode, transaksi per paket, pelanggan return rate, grafik pendapatan per cabang, kinerja pegawai, export PDF/CSV per cabang
+- [ ] Export data pelanggan ke CSV/PDF, export laporan ke PDF/CSV perbulan
+
+### FASE 5: Aktivasi, Free Trial & Launch (Bulan 6)
+- [ ] Free trial 14 hari penuh untuk pelanggan baru
+- [ ] Sistem aktivasi kode unik per instalasi laundry
+- [ ] Jika kode expired, fitur turun ke free tier otomatis (batasan 5 pelanggan, 10 trans/bln)
+- [ ] Free tier: max 1 cabang, 30 pelanggan, 50 trans/hari, fitur basic saja
+- [ ] PLA/Bayar: unlimited cabang, unlimited pelanggan, Rp50K/cabang/bln atau 2% dari pendapatan
+- [ ] User Acceptance Testing (UAT) dengan 3-5 laundry pilot (multi-cabang)
+- [ ] Collect feedback dari pilot, bug fixing, optimasi performa query
+
+### FASE 6: Launch & Maintenance (Bulan 7+)
+- [ ] Launch resmi ke pasar luas
+- [ ] Promosi di groups laundry owners Facebook/Whatsapp
+- [ ] Tawarkan Basic plan setelah trial 14 hari habis
+- [ ] Request referrals dari pelanggan mania
+- [ ] Monitor aplikasi 2 minggu pertama pas launch
+- [ ] Maintenance bulanan: update paket/harga, backup database, update SSL, patch security
+- [ ] Bulanan: collect feedback, fitur enhancements berdasarkan request
+
+## Struktur Biaya Per Bulan
+
+| Komponen | Biaya Bulan Pertama | Bulan Selanjutnya |
+|----------|-------------------|-------------------|
+| VPS Hosting | $5-10 | $10-20 |
+| Domain + SSL | Gratis (Let's Encrypt) | $5/bln per domain |
+| Midtrans Commission | Free (sandbox) | 2-3% per transaksi |
+| Email Domain Profesional | $5-10/bln (Google Workspace/Zoho) | $5-10/bln |
+| **Total per bulan** | **$25-60** (~Rp380.000) | **$20-45** (~Rp570.000) |
+
+## Struktur Lanjutan Per Skala
+
+### Laundry Kecil (1 toko, 20 trans/bln rata-rata)
+- VPS: $10/bln
+- Domain: $5/bln
+- Midtrans commission: ~$1.20/bln (20 trans Rp30K 3%)
+- Email: $8/bln
+- **Total per bulan: $24.20** (~Rp380.000)
+
+### Laundra Menengah (3 toko, 100 trans/bln)
+- VPS: $20/bln (resources lebih)
+- Domain: $5/bln
+- Midtrans commission: ~$6.00/bln (100 trans Rp30K 3%)
+- Email: $10/bln
+- **Total per bulan: $36.00** (~Rp570.000)
+
+## Risiko & Mitigasi
+
+1. **Risk: Performansi database dengan banyak transaksi**
+   - Mitigasi: PostgreSQL indexing, query optimization, read replica untuk report
+
+2. **Risk: Integrasi Midtrans gagal di produksi**
+   - Mitigasi: Test sandbox terlengkap, fallback ke cash-only dikaosal, monitoring webhook response
+
+3. **Risk: Pegawai lupa update status**
+   - Mitigasi: Notifikasi otomatis jika status tidak diupdate dalam X menit, alarm sistem
+
+4. **Risk: Pelanggan curang paket kustom**
+   - Mitigasi: Validasi input berat/kuantitas di frontend, konfirmasi sebelum submit order
+
+5. **Risk: Downtime VPS**
+   - Mitigasi: Backup harian database ke S3/Spaces, schedule maintenance di waktu padat pelanggan minim
+
+## Success Criteria
+
+- [ ] Aplikasi live dan bisa diakses dari domain masing-masing laundry
+- [ ] Setiap fitur core bekerja: registrasi, buat order, tracking status, pembayaran
+- [ ] Mobile app (React Native) bisa komunikasi dengan API Laravel
+- [ ] QR code pegawai scan bekerja dan update status order otomatis
+- [ ] Laporan bisa diexport ke PDF/CSV dengan data benar
+- [ ] Free trial berjalan lancar dan turun ke free tier otomatis
+- [ ] Sistem gaji pegawai terintegrasi dengan alur kerja order
+
+## Kontak & Referensi
+
+- Dokumentasi Laravel: laravel.com/docs
+- Community Forum: laravel.id (komunitas Indonesia)
+- Expo docs: expo.dev
+- PostgreSQL docs: postgresql.org/docs
+- Midtrans API docs: midtrans.com/developers
+
+---
+**Aplikasi: MINGLAU | Manajemen Integrasi Gerai Laundry**
+**Versi rencana kerja: 1.0** | **Dibuat: 28 Desember 2026**

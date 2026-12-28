@@ -1,0 +1,311 @@
+# RENCANA APLIKASI MAN AJEN LAUNDRY Versi 6.0 | Multi-Toko, Pegawai, & Paket Kustom
+
+### Untuk laundry skala kecil hingga menengah-Indonesia
+
+## 1. SISTEM CABANG (MULTI-TOKO)
+
+Free: Maksimal 1 toko | Pla/Bayar: Unlimited cabang dengan biaya tambahan per cabang
+
+Setiap cabang memiliki database terpisih namun ter-koneksi central
+
+- Identifikasi cabang melalui kode unik (KODE-CABANG)
+- Data pelanggan bisa diakses dari cabang utama atau cabang regional
+- Laporan bisa di-filter per cabang atau gabungan semua
+- Pengelolaan stok OTOMATIS per cabang (tidak saling bertabrakan)
+- Setiap cabang punya konfigurasi mandiri (harga paket, biaya pla)
+
+## 2. PENGELOLAAN PEGAWAI/STAF
+
+Fitur untuk cabang yang punya lebih 1 karyawan
+
+- Role: Admin Cabang, Kasir, Staff Cuci, Paket QC, Pengirim
+- Setiap pegawai punya akun unik dan password ter-hash
+- Login per-shift (masuk/keluar) tercatot otomatis
+- Batas jam kerja per pegawai bisa di-set
+- Komisi otomatis per transaksi bisa di-konfigurasi
+- Hak akses: Admin lihat semua, Staff lihat saja cabangnya
+- Pegawai bisa scan QR code order untuk update status
+
+## 3. STOK & INVENTARI per TOKO
+
+Tracking bahan Baku (deterjen, parfum, dll) per cabang
+
+- Setiap cabang punya stok sendiri di-track
+- Input stok masuk (beli bahan baru)
+- Input stok keluar (pakai per order)
+- Alert otomatis stok habis (konfigurasi minimal)
+- Transfer stok antar cabang jika butuh
+- Daftar barang umum: detergent, lem lem, plastik, hangers, kabel pengering
+
+## 4. SISTEM PAKET KUSTOM (BEBAS kg ATAU SATUAN)
+
+Pelanggan bisa pilih paket berdasarkan kebutuhan
+
+Free: Paket tetap (3 paket: Reguler/Express/Premium)
+
+Pla/Bayar: Paket bebas dibuat sendiri
+
+- Bisa by kg: 5kg, 10kg, 15kg, dst
+- Bisa by satuan: Setrika 1 baju, Cuci 1 baju, Paket Setrika per item
+- Campuran: Paket Combo (Cuci 3kg + Setrika 5 item)
+- Setiap paket punya harga otomatis dihitung
+- Contoh: Paket Express 2kg = Rp40.000, Paket Setrika 3 baju = Rp30.000, Paket Cuci Kering 1 baju = Rp15.000
+
+## 5. WORKFLOW ORDER MULTI-TAHAPAN
+
+Alirannya order dari mulai sampai selesai dengan tahapan fleksibel
+
+Tahapan default: 1) Mulai -> 2) Cuci -> 3) Didrying -> 4) Setrika -> 5) Selesai
+
+Tapi bisa disesuaikan per order:
+
+- Hanya Cuci saja (skip Didrying, Setrika)
+- Hanya Setrika saja (order sudah cuci sendiri)
+- Hanya Cuci + Didrying (skip Setrika)
+- Semua tahapan (Cuci -> Didrying -> Setrika)
+
+Pegawai ngerjain sesuai status yang dipilih
+
+Setiap tahapan: waktu mulai & selesai tercatat
+
+## 6. TRACKING PELANGGAN LEWAT NO HP ATAU NO ORDER
+
+Pelanggan bisa lihat status order caranya mudah
+
+Opsi A: Masukkan nomor telepon mereka
+
+- System cari semua orderan associated dgn no HP
+- Tampilkan daftar orderan terakhir
+- Tap order untuk lihat detail
+
+Opsi B: Masukkan nomor order (contoh: ORDER-001)
+
+- Langsung ke detail order tersebut
+- Lihat status setiap tahapan
+- Waktu estimasi ready
+
+Both opsi work tanpa login kompleks
+
+Riwayat: pelanggan bisa lihat orderan sebelumnya
+
+## 7. SISTEM GAJI & BONUS PEGAWAI
+
+Pemilik bisa mengatur gaji dan penghargaan karyawan
+
+Gaji Pokok: Tetap per pegawai per bulan
+
+Komisi per Transaksi: % dari setiap order selesai
+
+Bonus Kinerja Mingguan:
+
+- 100% order diselesaikan tepat waktu -> bonus X
+- 80-99% tepat waktu -> bonus setengah
+- Bawah 80% -> tidak ada bonus (pelatihan)
+
+Bonus Bulanan:
+
+- Pegawai bulan ini paling banyak order -> hadiah
+- Tidak ada keluhan pelanggan -> bonus tambahan
+
+Potongan:
+
+- Terlambat terus-menerus -> potongan kecil
+- Kerusakan barang pelanggan -> pot sesuai kerusakan
+
+Gaji Diberikan: Bulanan ke rekening atau tunai
+
+## 8. ALIRAN KERJA (WORKFLOW) DEFAULT
+
+Cara orderjalan dari mulai sampai selesai
+
+1. Order Masuk -> Dibagi menjadi tahapan: Cuci, Didrying, Lipat/Setrika
+2. Pegawai Cuci pertama kali scan QR order -> status: Mulai Cuci
+3. Setelah cuci selesai -> status: Selesaikan Cuci -> otomatis ke pegawai Didrying
+4. Pegawai Didrying scan QR yang sama -> status: Mulai Didrying
+5. Setelah didrying -> status: Selesai Didrying -> ke pegawai Setrika (jika paket termasuk)
+6. Pegawai Setrika scan QR -> status: Selesaikan Setrika
+7. Semua tahapan selesai -> status: Selesai Semua -> order siap diambil pelanggan
+
+Setiap tahapan: pegawai input catatan jika ada kerusakan atau keluhan
+
+## 9. NOTIFIKASI AUTO
+
+Pemilik dan pelanggan tetap update
+
+Kirim notifikasi ke pemilik: Order #001 selesai cuci oleh Budi pukul 14:00
+
+Kirim notifikasi ke pelanggan via WhatsApp: Order siap diambil, dipanggang selesai pukul 16:00
+
+Pegawai dapat notifikasi: Order antri untuk dicuci
+
+Semua notifikasi bisa diaktifkan/matikan di setting per user
+
+## 10. MODEL PEMBAYARAN & BIAYA
+
+Struktur harga untuk skala yang berbeda
+
+FREE (Gratis) - Untuk 1 toko saja:
+
+- Maksimal 1 cabang
+- Maksimal 30 pelanggan total
+- Maksimal 50 transaksi/hari
+- Fitur basic: input order, tracking status
+- Laporan harian dalam PDF manual
+- Bayar di tempat (cash only)
+- Tidak ada biaya bulanan
+
+PLA/Bayar (Berbayar) - Unlimited cabang:
+
+- Unlimited cabang (toko)
+- Unlimited pelanggan
+- Unlimited transaksi/hari
+- Fitur lengkap: stok, pegawai, laporan
+- Biaya tambahan: Rp50.000/cabang/bulan
+- Atau: 2% dari total pendapatan bulanan
+- Laporan otomatis ke email
+- Integrasi Midtrans (pembayaran online)
+- Notifikasi push ke aplikasi mobile
+- Export data ke Excel/CSV perbulan
+
+Pembayaran biaya pla:
+
+- Bulanan (setiap 1 bulan mulai aktivasi)
+- Atau per-transaction: 1% tambahan per order
+
+## 11. SISTEM AKTIVASI & UPGRADE
+
+Sistem naik dari Free ke Pla/Bayar
+
+1. Daftar langsung di aplikasi (Free tier)
+2. Gunakan fitur penuh 14 hari trial
+3. Setelah 14 hari: sistem minta upgrade
+4. Pilih paket: per-cabang bulanan atau % dari pendapatan
+5. Bayar biaya tambahan (sekitar Rp50K/cabang/bulan)
+6. Aktifasi langsung - unlimited cabang langsung berjalan
+7. Bisa turun ke Free kapan saja (data tetap tersimpan)
+
+## 12. KEAMANAN & BACKUP
+
+Keamanan data across cabang
+
+- Password di-hash bcrypt untuk semua user
+- Backup database harian otomatis ke file terpisah
+- Setiap cabang punya backup mandiri
+- Cabang utama bisa restore backup cabang lain
+- Log aktivitas: siapa, apa, kapan (audit trail)
+- Rate limiting login: max 5 kali salah password/15 menit
+- Data pelanggan enkripsi jika butuh (opsional)
+- QR code verifikasi untuk setiap pegawai login
+
+## 13. CARA DEPLOYMENT
+
+Cara memulai aplikasi
+
+1. Download script PHP + SQL (versi free)
+2. Upload ke VPS minimal 1GB RAM (bisa shared hosting)
+3. Install PostgreSQL 15+
+4. Jalankan script instalasi pertama (setup cabang utama)
+5. Buat cabang tambahan via menu admin (setiap cabang butuh user)
+6. Akses via browser: [http://domain-anda.com](http://domain-anda.com)
+7. Untuk multi-user: Setiap owner cabang login dengan akun unik
+8. Update ke PLA/Bayar via menu "Upgrade" di dashboard
+
+## 14. ANTARAN API DAN ENDPOINT
+
+Metode | Endpoint | Deskripsi | Auth
+
+POST | `/api/register` | Registrasi user baru | Public
+
+POST | `/api/login` | Login & dapatkan token | Public
+
+POST | `/api/logout` | Logout & revoke token | Sanctum
+
+GET | `/api/user` | Dapatkan data user profil | Sanctum
+
+GET | `/api/customers` | Daftar semua pelanggan | Sanctum
+
+POST | `/api/customers` | Buat pelanggan baru | Sanctum
+
+GET | `/api/customers/{id}` | Detail pelanggan | Sanctum
+
+PUT | `/api/customers/{id}` | Update pelanggan | Sanctum
+
+DELETE | `/api/customers/{id}` | Non-aktifkan pelanggan | Sanctum
+
+GET | `/api/packages` | Daftar paket cuci yang aktif | Sanctum
+
+POST | `/api/packages` | Buat paket baru (admin) | Sanctum
+
+PUT | `/api/packages/{id}` | Update paket | Sanctum
+
+GET | `/api/orders` | Daftar order dengan filter | Sanctum
+
+POST | `/api/orders` | Buat order baru | Sanctum
+
+GET | `/api/orders/{id}` | Detail order beserta info | Sanctum
+
+PUT | `/api/orders/{id}` | Update status order | Sanctum
+
+DELETE | `/api/orders/{id}` | Archive order (soft delete) | Admin
+
+POST | `/api/payments/initiate` | Mulai pembayaran Midtrans | Customer
+
+GET | `/api/payments/status/{token}` | Cek status pembayaran | Customer
+
+POST | `/api/payments/webhook` | Midtrans callback (POST) | Public (terverifikasi signature)
+
+## 15. SISTEM QR CODE PEGAWAI
+
+Setiap order punya QR Code unik yang dicetak/display di area kerja
+
+- Pegawai scan QR code -> sistem langsung ambil order ID-nya
+- Setelah scan: pegawai pilih tahapan: Selesaikan Cuci, Mulai Didrying, Selesaikan Setrika
+- System catat: Pegawai X selesaikan order Y pukul Z
+- Alternatif: Input manual kode order (contoh: KDA-001)
+- QR code juga bisa diverifikasi oleh pelanggan untuk tracking
+
+## 16. LAPORAN & ANALITIKA
+
+- Laba per periode (harian/mingguan/bulanan) per cabang
+- Transaksi per paket (berapa kg per paket terjual per cabang)
+- Pelanggan return rate per cabang
+- Grafik pendapatan per cabang (line chart per bulan)
+- Daftar pelanggan top per cabang (banyak transaksi)
+- Kinerja pegawai: jumlah order, rata-rata waktu, kelambatan
+- Export laporan ke PDF/CSV per cabang
+- Stok bahan baku: ready/kehabisan per cabang
+
+## 17. FASE DEPLOYMENT & LAUNCH
+
+Bulan 1-2: Setup teknis + fitur basic (order + pelanggan + cabang)
+
+Bulan 3-4: Mobile app + integrasi API + payment scanner + QR code
+
+Bulan 5: UAT dengan laundry pilot (3-5 unit, multi-cabang)
+
+Bulan 6: Launch resmi + marketing awal
+
+Bulan 7+: Fitur enhancements berdasarkan feedback
+
+Setiap laundry yang jual bisa:
+
+- Menyesuaikan nama paket sesuai jasa mereka
+- Menentukan harga per kg sesuai biaya operasional
+- Memilih model pembayaran yang sesuai ukuran usaha
+- Aktifasi free trial sesuai strategi bisnis mereka
+
+## 18. DOKUMENTASI & TRAINING
+
+- Dokumentasi pengguna (PDF manual) per cabang
+- Training video singkat (5 menit) bagi pemilik & pegawai
+- Monitor aplikasi 2 minggu pertama setelah launch
+- Collect feedback dari pelanggan awal
+- Fitur enhancements berdasarkan request
+- Bulanan maintenance schedule
+- Update paket dan harga sesuai permintasan pasar
+
+--- 
+
+**Versi: 6.0** | **Dibuat: 28 Desember 2026** | **Oleh: Hermes Agent**
+
+*Dokumen ini adalah revisi terstruktur dari laundry_app_plan_v2.pdf hingga v5, menggabungkan fitur multi-toko, manajemen pegawai dengan QR code, paket kustom kg/satuan, sistem gaji pegawai, dan workflow multi-tahapan yang fleksibel. Didesain untuk dijual ke pelanggan laundry di seluruh Indonesia dengan skala 1 hingga banyak toko.*
